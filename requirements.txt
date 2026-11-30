@@ -1,0 +1,8 @@
+# Dependencias de Python para Manolo
+# Recomendado: Python 3.10 - 3.12 (disponibilidad de wheels de MediaPipe)
+
+mediapipe>=0.10.14
+opencv-python>=4.9.0
+pyserial>=3.5
+ultralytics>=8.3.0
+numpy>=1.26.0

@@ -1,0 +1,4 @@
+# Refuerza la clasificación de GitHub Linguist
+*.ino linguist-language=C++
+*.task linguist-vendored
+media/* linguist-documentation
