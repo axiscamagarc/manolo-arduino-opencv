@@ -53,13 +53,13 @@
 ## Demo
 
 <p align="center">
-  <a href="media/demo-manolo.mp4" title="Ver el video completo">
+  <a href="https://files.catbox.moe/k2rbhc.mp4" title="Ver el video completo">
     <img src="media/demo-manolo.gif" alt="Manolo replicando los gestos de una persona: mano abierta, puño y gesto de paz" width="680">
   </a>
 </p>
 
 <p align="center">
-  <a href="media/demo-manolo.mp4"><b>Ver el video completo en MP4 (32 s)</b></a>
+  <a href="https://files.catbox.moe/k2rbhc.mp4"><b>Ver el video completo en MP4 (32 s)</b></a>
 </p>
 
 En la demostración se ve el ciclo completo funcionando:
@@ -331,7 +331,7 @@ Decisiones importantes:
 - **Cajas cacheadas:** entre inferencias se siguen dibujando las últimas cajas detectadas, por eso no parpadean.
 
 <p align="center">
-  <a href="media/demo-manolo.mp4" title="Ver el video completo">
+  <a href="https://files.catbox.moe/k2rbhc.mp4" title="Ver el video completo">
     <img src="media/demo-vision.gif" alt="Interfaz de visión artificial mostrando landmarks, etiquetas y detección de personas" width="620">
   </a>
 </p>
