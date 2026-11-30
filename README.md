@@ -7,8 +7,6 @@
 <h3>Una mano robótica que copia tus gestos en tiempo real</h3>
 
 <p>
-  <img alt="Python 78%" src="https://img.shields.io/badge/Python-78%25-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img alt="Arduino C++ 22%" src="https://img.shields.io/badge/Arduino_C%2B%2B-22%25-00979D?style=for-the-badge&logo=arduino&logoColor=white">
   <img alt="OpenCV" src="https://img.shields.io/badge/OpenCV-4.x-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white">
   <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-Hand_Landmarker-0097A7?style=for-the-badge&logo=mediapipe&logoColor=white">
 </p>
@@ -28,7 +26,7 @@
 **Manolo** es un prototipo de mano robótica impresa en 3D. No necesita guantes, sensores en los dedos ni marcadores: toda la información sale de una cámara web. El procesamiento pesado ocurre en la computadora y el Arduino se encarga del control en tiempo real de los servomotores.
 
 <details open>
-<summary><b>📚 Índice</b></summary>
+<summary><b>Índice</b></summary>
 
 - [Demo](#demo)
 - [Qué es Manolo](#que-es-manolo)
@@ -43,7 +41,6 @@
 - [Decisiones técnicas y por qué](#decisiones)
 - [Rendimiento y límites](#rendimiento)
 - [Solución de problemas](#problemas)
-- [Distribución del código](#codigo)
 - [Roadmap](#roadmap)
 - [Créditos y licencia](#creditos)
 
@@ -53,7 +50,7 @@
 
 <a name="demo"></a>
 
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <a href="media/demo-manolo.mp4" title="Ver el video completo">
@@ -62,7 +59,7 @@
 </p>
 
 <p align="center">
-  <a href="media/demo-manolo.mp4"><b>▶ Ver el video completo en MP4 (32 s)</b></a>
+  <a href="media/demo-manolo.mp4"><b>Ver el video completo en MP4 (32 s)</b></a>
 </p>
 
 En la demostración se ve el ciclo completo funcionando:
@@ -78,7 +75,7 @@ La persona y la mano robótica están una al lado de la otra para que se pueda c
 
 <a name="que-es-manolo"></a>
 
-## 🧠 Qué es Manolo
+## Qué es Manolo
 
 Manolo es un sistema de **teleoperación sin contacto**. La mano humana es el controlador y la mano impresa en 3D es el actuador. El proyecto combina tres mundos que normalmente se estudian por separado:
 
@@ -114,7 +111,7 @@ Esto permite usar modelos de aprendizaje profundo sin cargar al microcontrolador
 
 <a name="arquitectura"></a>
 
-## 🏗️ Arquitectura general
+## Arquitectura general
 
 ```mermaid
 flowchart TD
@@ -172,7 +169,7 @@ sequenceDiagram
 
 <a name="vision"></a>
 
-## 👁️ Visión artificial, paso a paso
+## Visión artificial, paso a paso
 
 El archivo [`python/vision_pinza.py`](python/vision_pinza.py) contiene todo el pipeline. Estos son los bloques que lo componen.
 
@@ -356,7 +353,7 @@ Es una interfaz pensada para depurar: permite ver exactamente qué está decidie
 
 <a name="protocolo"></a>
 
-## 🔌 Del PC al Arduino: protocolo serial
+## Del PC al Arduino: protocolo serial
 
 La comunicación es ASCII, con comandos terminados en `\n`. Es deliberadamente simple para poder probarla desde el Monitor Serial del IDE de Arduino.
 
@@ -384,7 +381,7 @@ Porque el proyecto es didáctico. Un comando como `D10110` se puede leer, escrib
 
 <a name="firmware"></a>
 
-## ⚙️ Firmware del Arduino
+## Firmware del Arduino
 
 El firmware está en [`arduino/manoRobot/manoRobot.ino`](arduino/manoRobot/manoRobot.ino). Su trabajo es recibir comandos, mantener una posición objetivo por servo y mover los servos sin bloquear el programa.
 
@@ -493,7 +490,7 @@ El parser acumula caracteres hasta un salto de línea, ignora `\r` y protege el 
 
 <a name="hardware"></a>
 
-## 🖨️ Hardware y mecánica
+## Hardware y mecánica
 
 ### Lista de materiales
 
@@ -552,7 +549,7 @@ La contrapartida es que los tendones introducen fricción, elasticidad y desgast
 
 <a name="estructura"></a>
 
-## 🗂️ Estructura del repositorio
+## Estructura del repositorio
 
 ```text
 manolo-arduino-opencv/
@@ -578,7 +575,7 @@ Los dos archivos que realmente ejecutan el sistema son `python/vision_pinza.py` 
 
 <a name="instalacion"></a>
 
-## 🚀 Instalación y uso
+## Instalación y uso
 
 ### Requisitos
 
@@ -678,7 +675,7 @@ Al salir, el bloque `finally` envía `T`, cierra el puerto, libera la cámara y 
 
 <a name="configuracion"></a>
 
-## 🎛️ Configuración rápida
+## Configuración rápida
 
 | Constante | Archivo | Valor por defecto | Para qué sirve |
 |---|---|---:|---|
@@ -701,7 +698,7 @@ Si cambias `BAUDIOS` en Python, cambia también `Serial.begin()` en el firmware.
 
 <a name="decisiones"></a>
 
-## 🧭 Decisiones técnicas y por qué
+## Decisiones técnicas y por qué
 
 Esta sección resume las decisiones que no son obvias y el motivo detrás de cada una.
 
@@ -731,7 +728,7 @@ MediaPipe detecta la mano, no personas. YOLO detecta personas, no landmarks. Son
 
 <a name="rendimiento"></a>
 
-## 📈 Rendimiento y límites
+## Rendimiento y límites
 
 ### Latencia aproximada
 
@@ -761,7 +758,7 @@ La latencia total percibida está dominada por la confirmación temporal y por l
 
 <a name="problemas"></a>
 
-## 🧰 Solución de problemas
+## Solución de problemas
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
@@ -779,32 +776,9 @@ La latencia total percibida está dominada por la confirmación temporal y por l
 
 ---
 
-<a name="codigo"></a>
-
-## 📊 Distribución del código
-
-El repositorio contiene dos archivos fuente principales: el pipeline de visión en **Python** y el firmware en **C++ para Arduino**.
-
-```mermaid
-pie showData
-    title Distribución del código fuente
-    "Python — visión artificial" : 78
-    "C++ — firmware Arduino" : 22
-```
-
-| Lenguaje | Rol | Archivos | Líneas | Tamaño | Porcentaje |
-|---|---|---:|---:|---:|---:|
-| **Python** | Captura, MediaPipe, YOLO, lógica y UI | 1 | 400 | ≈ 10.5 KB | **≈ 78%** |
-| **C++ (Arduino)** | Parser serial, servos, interpolación y saludo | 1 | 117 | ≈ 2.9 KB | **≈ 22%** |
-| **Total** | | **2** | **517** | **≈ 13.4 KB** | **100%** |
-
-<sub>Porcentaje calculado sobre el tamaño de los archivos fuente versionados. GitHub Linguist puede mostrar una cifra ligeramente distinta porque ignora comentarios y líneas vacías.</sub>
-
----
-
 <a name="roadmap"></a>
 
-## 🗺️ Roadmap
+## Roadmap
 
 Ideas para llevar el prototipo más lejos:
 
@@ -823,7 +797,7 @@ Ideas para llevar el prototipo más lejos:
 
 <a name="creditos"></a>
 
-## 🙌 Créditos y licencia
+## Créditos y licencia
 
 Proyecto desarrollado por [@axiscamagarc](https://github.com/axiscamagarc). La mano robótica, el diseño 3D, el firmware y el pipeline de visión forman parte del mismo prototipo educativo.
 
@@ -837,4 +811,4 @@ Tecnologías utilizadas:
 
 Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0**. Consulta el archivo [LICENSE](LICENSE) para los términos completos.
 
-<p align="center"><sub>Hecho con visión artificial, Python y Arduino. Si te sirve, deja una ⭐ al repositorio.</sub></p>
+<p align="center"><sub>Hecho con visión artificial, Python y Arduino. Si te sirve, deja una estrella al repositorio.</sub></p>
